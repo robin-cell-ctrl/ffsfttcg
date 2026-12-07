@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Largada</title>
+<style>
+:root{--bg:#02293a;--card:#05394a;--line:#0d4d62;--lime:#b6f23a;--tx:#fff;--mu:#8fa9b5;--red:#ff5a5f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Barlow Semi Condensed","Segoe UI",Roboto,system-ui,sans-serif;font-size:17px;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+#app{max-width:560px;margin:0 auto;padding:0 16px 150px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 4px 10px}
+.logo{font-size:26px;font-weight:800;font-style:italic;letter-spacing:-.5px}
+.logo b{color:var(--lime)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--lime)}
+.ib svg{width:26px;height:26px;fill:currentColor}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);color:var(--mu);font-weight:600;display:flex;align-items:center;gap:8px;border:1px solid transparent}
+.chip.on{color:var(--bg);background:var(--lime)}
+.chip i,.bar{display:inline-block;width:6px;height:18px;border-radius:3px}
+.chip i{width:8px;height:8px;border-radius:50%}
+.sec{color:var(--mu);font-size:15px;margin:18px 6px 8px}
+.card{background:var(--card);border-radius:20px;padding:4px 18px}
+.row{display:block;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.r1,.r2,.r3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.r1{font-weight:700;font-size:19px}
+.r1 .l{display:flex;align-items:center;gap:12px;min-width:0}
+.r1 .t,.r1 .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r1 .s{text-align:right;flex:none;max-width:55%}
+.r2,.r3{margin-top:7px;color:var(--mu);font-size:16px}
+.r3 span{display:flex;align-items:center;gap:6px}
+.r3 .bell{color:var(--lime)}
+.past{opacity:.55}
+.gh{margin:22px 6px 8px;font-size:16px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.mini{color:var(--mu);font-size:15px;padding:6px 10px;border-radius:10px;background:var(--card)}
+.day{text-transform:none}
+.ord{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}
+.ord:last-child{border-bottom:0}
+.mv{display:flex;gap:6px}
+.mv button{width:44px;height:40px;border-radius:10px;background:var(--bg);color:var(--lime)}
+.mv button:disabled{opacity:.25}
+.hero{margin:0 -16px;padding:6px 20px 20px;border-radius:0 0 24px 24px}
+.hr{display:flex;justify-content:space-between;align-items:center}
+.back{color:var(--lime);font-size:18px;font-weight:700;padding:10px 0}
+.hero h1{font-size:44px;font-weight:800;margin:14px 0 12px;line-height:1}
+.hs{color:var(--mu);font-size:15px;letter-spacing:.5px}
+.hs b{color:var(--lime);font-size:34px;margin-right:8px;font-weight:800}
+.seg{display:flex;gap:6px;margin-top:14px}
+.seg i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.2)}
+.seg i.on{background:var(--lime)}
+.stat{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:12px 20px;margin:16px 0 12px;font-weight:700;color:var(--mu);letter-spacing:.5px}
+.stat select{width:auto;background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:6px 6px 6px 16px;color:#fff;font-weight:800}
+.rc{display:block;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:20px 22px;margin:0 0 12px}
+.rc.past{opacity:1}
+.rt{display:flex;justify-content:space-between;align-items:center;font-size:23px;font-weight:800}
+.rt .chev{color:var(--lime);font-size:30px;line-height:1}
+.rcat{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--lime);font-weight:800;font-size:18px}
+.rd{color:var(--mu);font-size:16px}
+.rd .lv{color:#ff3b3b;font-weight:800}
+.live{color:#ff3b3b;font-weight:800}
+.r3 .live::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff3b3b;flex:none}
+.tg{position:relative;width:60px;height:36px;border-radius:18px;background:#3a5360;flex:none}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
+.tg.on{background:#d4ff4a}
+.tg.on::after{left:28px}
+.empty{padding:34px 10px;text-align:center;color:var(--mu)}
+.empty b{display:block;color:var(--tx);font-size:19px;margin-bottom:6px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0a2f40;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;width:100%;max-width:560px}
+nav button{flex:1;padding:10px 0 12px;color:var(--mu);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{color:var(--lime)}
+nav svg{width:28px;height:28px;fill:currentColor}
+.fab{position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(96px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:18px;background:var(--lime);color:var(--bg);display:grid;place-items:center;z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.fab svg{width:30px;height:30px;fill:currentColor}
+.ov{position:fixed;inset:0;background:rgba(0,10,16,.65);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);border-top:2px solid var(--lime);border-radius:24px 24px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0 0 14px;font-size:22px}
+label{display:block;color:var(--mu);font-size:15px;margin:14px 0 6px}
+input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent}
+.sw button.on{border-color:#fff}
+.btns{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;padding:14px;border-radius:14px;background:var(--lime);color:var(--bg);font-weight:800;text-align:center}
+.btn.g{background:var(--card);color:var(--tx);font-weight:600}
+.btn.d{background:transparent;color:var(--red);border:1px solid var(--red);font-weight:600}
+.note{color:var(--mu);font-size:15px;margin:10px 0 0;line-height:1.35}
+.toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));max-width:528px;margin:0 auto;background:var(--lime);color:var(--bg);font-weight:700;padding:14px 16px;border-radius:14px;z-index:30}
+/* compacto */
+input[type=color]{height:40px;padding:3px;cursor:pointer}
+textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;outline:0;resize:vertical;line-height:1.35}
+textarea:focus{outline:2px solid var(--lime)}
+body{font-size:15px}
+#app{padding-bottom:120px}
+header{padding:12px 4px 6px}
+.logo{font-size:21px}
+.ib{width:40px;height:40px}.ib svg{width:22px;height:22px}
+.chip{padding:6px 12px;font-size:14px}
+.bar{width:5px;height:15px}
+.sec{font-size:13px;margin:14px 4px 6px}
+.card{border-radius:16px;padding:2px 14px}
+.row{padding:11px 0}
+.r1{font-size:16px}.r1 .l{gap:10px}
+.r2,.r3{margin-top:4px;font-size:13px}
+.gh{font-size:13px;margin:16px 4px 6px}
+.mini{font-size:13px}
+.ord{padding:6px 0;font-size:15px}
+.mv button{width:38px;height:34px}
+.hero{padding:2px 16px 14px;border-radius:0 0 20px 20px}
+.back{font-size:15px;padding:8px 0}
+.hero h1{font-size:30px;margin:8px 0 8px}
+.hs{font-size:12px}.hs b{font-size:24px;margin-right:6px}
+.seg{margin-top:10px}.seg i{height:6px}
+.stat{padding:9px 16px;margin:12px 0 8px;font-size:12.5px;border-radius:14px}
+.stat select{font-size:14px;padding:4px 4px 4px 12px}
+.rc{padding:13px 16px;border-radius:16px;margin:0 0 8px;cursor:pointer}
+.rt{font-size:17px}
+.chev{color:var(--lime);font-size:22px;line-height:1;margin-left:auto}
+.rcat{gap:8px;margin:8px 0 6px;font-size:13px}
+.rd{font-size:12.5px}
+.ck{width:22px;height:22px;border-radius:50%;border:1.5px solid #335b6c;color:transparent;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.ck.on{background:var(--lime);border-color:var(--lime);color:var(--bg);opacity:.75}
+.tg{width:46px;height:28px;border-radius:14px}.tg::after{width:20px;height:20px}.tg.on::after{left:22px}
+.empty{padding:24px 10px}.empty b{font-size:16px}
+nav button{padding:7px 0 8px;font-size:12px;gap:2px}nav svg{width:22px;height:22px}
+.fab{width:48px;height:48px;border-radius:15px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}.fab svg{width:24px;height:24px}
+.sheet{padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}.sheet h2{font-size:18px;margin-bottom:10px}
+label{font-size:13px;margin:10px 0 5px}
+input,select{padding:9px 12px;font-size:15px}
+.sw button{width:30px;height:30px}
+.btns{margin-top:16px}.btn{padding:11px;font-size:15px;border-radius:12px}
+.note{font-size:13px}
+.toast{padding:11px 14px;font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:10px;margin-left:4px;vertical-align:1px}
+.tag.seen{background:rgba(182,242,58,.18);color:var(--lime)}
+.tag.dn{background:rgba(143,169,181,.2);color:#b9ccd5}
+.tag.live{background:rgba(255,59,59,.18);color:#ff6b6b}
+.rc{position:relative}
+.rc.is-seen::before,.rc.is-done::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0}
+.rc.is-seen::before{background:var(--lime)}
+.rc.is-done::before{background:#5b8ea3}
+.seg i.dn{background:#5b8ea3}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const COLORS=['#e10600','#2f6fe4','#f06a6a','#18b6d9','#9aa0a6','#e0c63a','#2cb59a','#9b59d0','#ff8c1a','#b6f23a','#1fa84f','#0b5d3b','#ff4fa3','#7a1f3d','#5b6cff','#0a2a8a','#7fd8ff','#c7a27a','#6b4a2f','#ffd9a0','#ffffff','#3b3f46','#a64dff','#ff6b35','#ff1744','#ff7043','#ffa000','#ffee58','#c6ff00','#76ff03','#00e676','#00bfa5','#00e5ff','#2979ff','#3d5afe','#651fff','#d500f9','#f50057','#8d6e63','#546e7a','#455a64','#a1887f','#ffcdd2','#bbdefb','#c8e6c9','#e1bee7','#ffe0b2','#cfd8dc'];
+const ICON={
+ home:'<svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>',
+ flag:'<svg viewBox="0 0 24 24"><path d="M5 2h2v20H5zM8 3h12l-2.5 4.5L20 12H8z"/></svg>',
+ gear:'<svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.600 7.600 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1L11 21h4l.4-2.900c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500A3.500 3.500 0 1 1 13 8.500a3.500 3.500 0 0 1 0 7z"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg>',
+ bell:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.500 2.500 0 0 0 2.500-2.500h-5A2.500 2.500 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5-6.700V3a2 2 0 0 0-4 0v1.300A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>',
+ cal:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 8v10h12V10z"/></svg>',
+ clock:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3v6l5 3 1-1.600-4-2.400V7z"/></svg>'
+};
+const LEADS=[[0,'Na hora da corrida'],[15,'15 minutos antes'],[60,'1 hora antes'],[180,'3 horas antes'],[1440,'1 dia antes'],[-1,'Sem notificação']];
+let S={cats:[],races:[],defLead:60};
+try{const raw=localStorage.getItem('cc1');if(raw)S=JSON.parse(raw)}catch(e){}
+if(!S.groups){S.groups=[{id:'g1',name:'Monoposto'},{id:'g2',name:'Carros esportivos'}]}
+if(!S.cats.length&&!S.seeded){S.cats=[{id:'c1',name:'Formula 1',color:COLORS[0],g:'g1'},{id:'c2',name:'Formula 2',color:COLORS[1],g:'g1'},{id:'c3',name:'IndyCar',color:COLORS[4],g:'g1'}];S.seeded=1}
+S.cats.forEach(c=>{if(c.g===undefined)c.g=(['Formula 1','Formula 2','IndyCar'].includes(c.name)?'g1':'')});
+let tab='home',filter='all',sheet=null,toast='',confirmDel=false,curCat=null,catYear=null;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function save(){try{localStorage.setItem('cc1',JSON.stringify(S))}catch(e){}try{sched()}catch(e){}}
+if(!S.imp)S.imp=[];
+if(!S.imp.includes('d6')){
+ const nm=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const need=(name,color,g)=>{let c=S.cats.find(x=>nm(x.name)===nm(name));if(!c){c={id:uid(),name,color,g};S.cats.push(c)}return c.id};
+ const add=(cn,color,g,place,time)=>{S.races.push({id:uid(),cat:need(cn,color,g),name:'',place,date:'2026-12-06',time,info:'',lead:S.defLead,fired:0})};
+ add('Fórmula Truck','#ff8c1a','','Santa Cruz do Sul','12:00');
+ add('Fórmula Truck','#ff8c1a','','Santa Cruz do Sul','13:20');
+ add('Fórmula Fusca','#e0c63a','g1','Santa Cruz do Sul','14:55');
+ add('Fórmula Truck','#ff8c1a','','Santa Cruz do Sul','16:00');
+ add('Fórmula 1',COLORS[0],'g1','Yas Marina','10:00');
+ add('Fórmula 2',COLORS[1],'g1','Yas Marina','06:15');
+ add('TCR South America','#2cb59a','','Autódromo Víctor Borrat Fabini','10:10');
+ add('TCR South America','#2cb59a','','Autódromo Víctor Borrat Fabini','13:10');
+ add('Moto1000GP','#9b59d0','','Autódromo Internacional Ayrton Senna','14:10');
+ S.imp.push('d6');save()}
+const ts=r=>new Date(r.date+'T'+(r.time||'00:00')).getTime();
+const cat=id=>S.cats.find(c=>c.id===id)||{name:'Sem categoria',color:'#556'};
+function rel(t){const d=t-Date.now();if(d<0)return 'encerrada';const m=Math.round(d/6e4);if(m<60)return 'em '+Math.max(m,1)+' min';const h=Math.floor(m/60);if(h<48)return 'em '+h+(h===1?' hora':' horas');const dd=Math.floor(h/24);return 'em '+dd+' dias'}
+function dlabel(r){const d=new Date(r.date+'T12:00');return d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace('.,',',')}
+function raceRow(r){const c=cat(r.cat),t=ts(r),past=t+LIVE<Date.now(),live=t<=Date.now()&&!past;
+ return `<button class="row ${past?'past':''}" data-edit="${r.id}">
+ <div class="r1"><span class="l"><span class="bar" style="background:${c.color}"></span><span class="t">${esc(c.name)}</span></span><span class="s">${esc(r.name)}</span></div>
+ <div class="r2"><span>${esc(r.place)}</span><span>${esc(r.info)}</span></div>
+ <div class="r3"><span>${ICON.cal} ${dlabel(r)} &nbsp; ${ICON.clock} ${r.time||'--:--'}</span>${live?`<span class="live">Ao Vivo</span>`:`<span class="${nOn(r)?'bell':''}">${rel(t)}</span>`}</div></button>`}
+function catPage(){
+ const c=S.cats.find(x=>x.id===curCat);if(!c){tab='cats';return ''}
+ const all=S.races.filter(r=>r.cat===c.id).sort((a,b)=>ts(a)-ts(b));
+ const ny=new Date().getFullYear();
+ const yrs=[...new Set(all.map(r=>+r.date.slice(0,4)).concat([ny]))].sort();
+ if(catYear===null||!yrs.includes(catYear)){const nx=all.find(r=>!done(r));catYear=nx?+nx.date.slice(0,4):ny}
+ const L=all.filter(r=>+r.date.slice(0,4)===catYear),dn=L.filter(done),up=L.filter(r=>!done(r));
+ const card=r=>{const t=ts(r),d=done(r),lv=t<=Date.now()&&!d;
+  const tag=lv?`<span class="tag live">Ao Vivo</span>`:'';
+  return `<div class="rc ${r.seen?'is-seen':d?'is-done':''}" data-edit="${r.id}" role="button" tabindex="0"><div class="rt"><span>${esc(r.name||r.place||c.name)}</span></div><div class="rcat"><span class="bar" style="background:${c.color}"></span>${esc(c.name)}<span class="chev">\u203a</span></div><div class="rd">${r.name&&r.place?esc(r.place)+' \u00b7 ':''}${dlabel(r)} \u00b7 ${r.time||'--:--'}${tag?' '+tag:''}</div></div>`};
+ return `<div class="hero" style="background:linear-gradient(180deg,${c.color}b3,rgba(2,41,58,0))"><div class="hr"><button class="back" data-a="back">\u2039 Categorias</button></div><h1>${esc(c.name)}</h1><div class="hs"><b>${dn.length}</b> DE ${L.length} ${L.length===1?'ETAPA':'ETAPAS'} \u00b7 ${catYear}</div><div class="seg">${L.map(r=>`<i class="${r.seen?'on':done(r)?'dn':''}"></i>`).join('')}</div></div>`
+ +`<div class="stat"><span>${dn.length} CONCLU\u00cdDAS \u00b7 <b style="color:var(--lime)">${L.filter(r=>r.seen).length} ASSISTIDAS</b></span><select id="yr" aria-label="Ano">${yrs.map(y=>`<option ${y===catYear?'selected':''}>${y}</option>`).join('')}</select></div>`
+ +(dn.length?`<div class="sec">Corridas anteriores</div>`+dn.slice().reverse().map(card).join(''):'')
+ +(up.length?up.map(card).join(''):`<div class="card empty"><b>Nenhuma corrida pela frente</b>Toque no + para adicionar.</div>`)}
+function dayName(k){const t0=new Date();const a=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()).getTime();const b=new Date(k+'T12:00');const df=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate()).getTime()-a)/864e5);if(df===0)return 'Hoje';if(df===1)return 'Amanhã';return b.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+function catGroups(){
+ const rowC=c=>{const n=S.races.filter(r=>r.cat===c.id&&ts(r)>=Date.now()).length;return `<button class="row" data-cat="${c.id}"><div class="r1"><span class="l"><span class="bar" style="background:${c.color}"></span>${esc(c.name)}</span><span class="s" style="font-weight:500;color:var(--mu)">${n} rest.</span></div></button>`};
+ let o='';
+ S.groups.forEach(g=>{const cs=S.cats.filter(c=>c.g===g.id);o+=`<div class="gh">${esc(g.name)}</div>`+(cs.length?`<div class="card">${cs.map(rowC).join('')}</div>`:`<div class="card empty" style="padding:18px">Nenhuma categoria aqui ainda.</div>`)});
+ const lo=S.cats.filter(c=>!S.groups.some(g=>g.id===c.g));
+ if(lo.length)o+=`<div class="gh"><span>Sem separador</span></div><div class="card">${lo.map(rowC).join('')}</div>`;
+ return o}
+function view(){
+ purge();
+ if(!S.ordered)S.cats.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{numeric:true,sensitivity:'base'}));
+ let h=`<header><div class="logo">Larg<b>ada</b></div><button class="ib" data-a="settings" aria-label="Configurações">${ICON.gear}</button></header>`;
+ if(tab==='home'){
+  const n0=new Date(),st=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()).getTime(),en=st+7*864e5;
+  const wk=S.races.filter(r=>ts(r)>=st&&ts(r)<en&&!done(r)).sort((a,b)=>ts(a)-ts(b));
+    if(!wk.length)h+=`<div class="card empty"><b>Semana livre</b>Nenhuma corrida nos próximos 7 dias. Toque no + para adicionar ou veja o Calendário.</div>`;
+  else{const days={};wk.forEach(r=>(days[r.date]=days[r.date]||[]).push(r));Object.keys(days).sort().forEach(k=>{h+=`<div class="sec day">${dayName(k)}</div><div class="card">${days[k].map(raceRow).join('')}</div>`})}
+ } else if(tab==='cat'){
+  h+=catPage();
+ } else if(tab==='all'){
+  
+  const all=S.races.filter(r=>filter==='all'||r.cat===filter).sort((a,b)=>ts(a)-ts(b));
+  const _d=new Date(),_st=new Date(_d.getFullYear(),_d.getMonth(),_d.getDate()).getTime(),_en=_st+7*864e5;const up=all.filter(r=>ts(r)>=_en),pa=[];
+  if(!up.length)h+=`<div class="card empty"><b>Nada além dos próximos 7 dias</b>As corridas da semana estão na aba Início.</div>`;
+  else h+=`<div class="card">${up.map(raceRow).join('')}</div>`;
+  if(pa.length)h+=`<div class="sec">Passadas</div><div class="card">${pa.map(raceRow).join('')}</div>`;
+ } else {
+  
+  if(!S.cats.length)h+=`<div class="card empty"><b>Sem categorias</b>Crie a primeira: Formula 1, Stock Car, MotoGP...</div>`;
+  else h+=catGroups();
+  
+ }
+ h+=`<nav><div><button class="${tab==='home'?'on':''}" data-t="home">${ICON.home}Início</button><button class="${tab==='all'?'on':''}" data-t="all">${ICON.cal}Calendário</button><button class="${tab==='cats'||tab==='cat'?'on':''}" data-t="cats">${ICON.flag}Categorias</button></div></nav>`;
+ if(tab!=='cats'&&S.cats.length)h+=`<button class="fab" data-a="newrace" aria-label="Adicionar corrida">${ICON.plus}</button>`;
+ if(sheet)h+=sheetHtml();
+ if(toast)h+=`<div class="toast">${esc(toast)}</div>`;
+ $('#app').innerHTML=h;
+ try{hsync()}catch(e){}
+}
+function sheetHtml(){
+ if(sheet.k==='race'){const r=sheet.d;return `<div class="ov" data-a="close"><div class="sheet" data-stop><h2>${r.id?'Editar corrida':'Nova corrida'}</h2>
+ <label>Categoria</label><select id="f-cat">${S.cats.map(c=>`<option value="${c.id}" ${c.id===r.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+ <label>Sessão ou nome</label><input id="f-name" value="${esc(r.name)}" placeholder="Corrida Principal">
+ <label>Local</label><input id="f-place" value="${esc(r.place)}" placeholder="Yas Marina">
+ <div class="two"><div><label>Data</label><input id="f-date" type="date" value="${r.date}"></div><div><label>Horário</label><input id="f-time" type="time" value="${r.time}"></div></div>
+ 
+ <label>Notificar</label><select id="f-lead">${LEADS.map(l=>`<option value="${l[0]}" ${+r.lead===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select>
+ <div class="ord" style="margin-top:12px;border:0"><span>Assistida</span><button class="tg ${r.seen?'on':''}" data-sseen="1" aria-label="Marcar como assistida"></button></div>
+ <div class="btns"><button class="btn g" data-a="close">Cancelar</button><button class="btn" data-a="saverace">Salvar</button></div>
+ ${r.id?`<div class="btns"><button class="btn d" data-a="delrace">${confirmDel?'Toque de novo para excluir':'Excluir corrida'}</button></div>`:''}</div></div>`}
+ if(sheet.k==='cat'){const c=sheet.d;return `<div class="ov" data-a="close"><div class="sheet" data-stop><h2>${c.id?'Editar categoria':'Nova categoria'}</h2>
+ <label>Nome</label><input id="f-cname" value="${esc(c.name)}" placeholder="Stock Car">
+ <label>Separador</label><select id="f-cg"><option value="">Sem separador</option>${S.groups.map(g=>`<option value="${g.id}" ${g.id===c.g?'selected':''}>${esc(g.name)}</option>`).join('')}</select>
+ <label>Cor</label><div class="sw">${COLORS.map(x=>`<button style="background:${x}" class="${x===c.color?'on':''}" data-col="${x}" aria-label="Cor ${x}"></button>`).join('')}</div>
+ <label>Cor personalizada</label><input type="color" id="f-ccol" value="${esc(c.color)}" aria-label="Escolher outra cor">
+ <div class="btns"><button class="btn g" data-a="close">Cancelar</button><button class="btn" data-a="savecat">Salvar</button></div>
+ ${c.id?`<div class="btns"><button class="btn d" data-a="delcat">${confirmDel?'Toque de novo: apaga também as corridas':'Excluir categoria'}</button></div>`:''}</div></div>`}
+ if(sheet.k==='grp'){const g=sheet.d;return `<div class="ov" data-a="close"><div class="sheet" data-stop><h2>${g.id?'Editar separador':'Novo separador'}</h2>
+ <label>Nome</label><input id="f-gname" value="${esc(g.name)}" placeholder="Stock Car">
+ <p class="note">Separadores agrupam categorias na aba Categorias, como Monoposto ou Carros esportivos.</p>
+ <div class="btns"><button class="btn g" data-a="close">Cancelar</button><button class="btn" data-a="savegrp">Salvar</button></div>
+ ${g.id?`<div class="btns"><button class="btn d" data-a="delgrp">${confirmDel?'Toque de novo para excluir':'Excluir separador'}</button></div><p class="note">As categorias dele não são apagadas.</p>`:''}</div></div>`}
+ if(sheet.k==='imp'){
+ if(!sheet.items)return `<div class="ov" data-a="close"><div class="sheet" data-stop><h2>Importar calend\u00e1rio</h2>
+ <p class="note">Cole uma lista, uma corrida por linha, ou envie um arquivo .ics ou .txt. A categoria \u00e9 criada sozinha se n\u00e3o existir.</p>
+ <textarea id="f-imp" rows="7" placeholder="NASCAR corrida dia 21&#10;12:00 \u2013 F\u00f3rmula Truck \u2013 Santa Cruz do Sul \u2013 Corrida&#10;15/03/2027 10:00 \u2013 F1 \u2013 Sepang">${esc(sheet.txt)}</textarea>
+ ${FPK()?'<div class="btns" style="margin-top:12px"><button class="btn g" data-a="impfile">Escolher arquivo</button></div>':' <label>Ou escolha um arquivo</label><input id="imp-file" type="file" accept=".ics,.txt,.csv,text/*">'}
+ <div class="btns" style="margin-top:10px"><button class="btn g" data-a="imppaste">Colar da \u00e1rea de transfer\u00eancia</button></div>
+ <p class="note">Sem hor\u00e1rio, a corrida entra \u00e0s 12:00 e voc\u00ea ajusta depois. Com s\u00f3 "dia 21", vale a pr\u00f3xima data com esse dia. Uma linha s\u00f3 com a data (ex.: 6/12) vale para as linhas seguintes.</p>
+ <div class="btns"><button class="btn g" data-a="close">Cancelar</button><button class="btn" data-a="impparse">Revisar</button></div></div></div>`;
+ const n=sheet.items.length,nov=[...new Set(sheet.items.filter(it=>!S.cats.some(x=>normName(x.name)===normName(it.cat))).map(it=>normName(it.cat)))].length;
+ return `<div class="ov" data-a="close"><div class="sheet" data-stop><h2>Revisar importa\u00e7\u00e3o</h2>
+ <p class="note">${n} corrida${n===1?'':'s'} encontrada${n===1?'':'s'}${nov?` \u00b7 ${nov} categoria${nov===1?'':'s'} nova${nov===1?'':'s'}`:''}.</p>
+ ${n?`<div class="card" style="padding:0 14px">${sheet.items.map(it=>{const ex=S.cats.find(x=>normName(x.name)===normName(it.cat));return `<div class="ord" style="display:block;line-height:1.35"><b>${esc(ex?ex.name:pretty(it.cat))}</b>${ex?'':' <span style="color:var(--lime)">(nova)</span>'}${it.name?' \u00b7 '+esc(it.name):''}<br><span style="color:var(--mu);font-weight:500;font-size:13px">${dlabel(it)} \u00b7 ${it.time||'12:00 (sem hor\u00e1rio)'}${it.place?' \u00b7 '+esc(it.place):''}</span></div>`}).join('')}</div>`:''}
+ ${sheet.bad.length?`<p class="note">N\u00e3o entendi ${sheet.bad.length} linha${sheet.bad.length===1?'':'s'}: ${sheet.bad.map(esc).join(' | ')}</p>`:''}
+ <div class="btns"><button class="btn g" data-a="impback">Voltar</button>${n?`<button class="btn" data-a="impok">Adicionar ${n}</button>`:''}</div></div></div>`}
+ if(sheet.k==='order'){const mvb=(k,x,sib)=>{const i=sib.indexOf(x);return `<span class="mv"><button data-mv="${k}:${x.id}:-1" ${i===0?'disabled':''} aria-label="Subir">▲</button><button data-mv="${k}:${x.id}:1" ${i===sib.length-1?'disabled':''} aria-label="Descer">▼</button></span>`};
+ const line=(x,sib,k)=>`<div class="ord"><span>${esc(x.name)}</span>${mvb(k,x,sib)}</div>`;
+ const blocks=S.groups.map(g=>{const cs=S.cats.filter(c=>c.g===g.id);return cs.length?`<div class="note" style="margin-top:14px">${esc(g.name)}</div><div class="card" style="padding:0 14px">${cs.map(c=>line(c,cs,'c')).join('')}</div>`:''}).join('');
+ const lo=S.cats.filter(c=>!S.groups.some(g=>g.id===c.g));
+ return `<div class="ov" data-a="close"><div class="sheet" data-stop><h2>Ordem</h2><label style="margin-top:0">Separadores</label><div class="card" style="padding:0 14px">${S.groups.map(g=>line(g,S.groups,'g')).join('')}</div><label>Categorias</label>${blocks}${lo.length?`<div class="note" style="margin-top:14px">Sem separador</div><div class="card" style="padding:0 14px">${lo.map(c=>line(c,lo,'c')).join('')}</div>`:''}<div class="btns"><button class="btn g" data-a="az">Ordenar categorias de A a Z</button></div><div class="btns"><button class="btn" data-a="close">Concluir</button></div></div></div>`}
+ if(sheet.k==='settings'){const p=('Notification' in window)?Notification.permission:'indisponível';
+ return `<div class="ov" data-a="close"><div class="sheet" data-stop><h2>Configurações</h2><label style="margin-top:0">Organizar</label><div class="btns" style="margin-top:6px"><button class="btn g" data-a="newgrp">Novo separador</button><button class="btn g" data-a="newcat">Nova categoria</button></div>${S.groups.length?`<label>Separadores</label><div class="card" style="padding:0 14px">${S.groups.map(g=>`<button class="row" data-grp="${g.id}" style="padding:13px 0"><div class="r1"><span>${esc(g.name)}</span><span class="s" style="font-weight:500;color:var(--mu)">Editar</span></div></button>`).join('')}</div>`:''}${S.cats.length?`<label>Categorias</label><div class="card" style="padding:0 14px">${S.cats.map(c=>`<button class="row" data-ecat="${c.id}"><div class="r1"><span class="l"><span class="bar" style="background:${c.color}"></span>${esc(c.name)}</span><span class="s" style="font-weight:500;color:var(--mu)">Editar</span></div></button>`).join('')}</div>`:''}<div class="btns" style="margin-top:14px"><button class="btn g" data-a="order">Reordenar categorias e separadores</button></div><div class="btns" style="margin-top:10px"><button class="btn g" data-a="imp">Importar calendário</button></div><label>Notificações</label>
+ <p class="note">Estado: <b>${p==='granted'?'ativadas':p==='denied'?'bloqueadas no navegador':p==='default'?'ainda não ativadas':'sem suporte neste navegador'}</b></p>
+ ${NATIVE()?`<div class="btns"><button class="btn" data-a="testnotif">Testar notificação (10 s)</button></div><div class="btns"><button class="btn g" data-a="exact">Permitir alarmes exatos</button></div>`:`<div class="btns"><button class="btn" data-a="perm">Ativar notificações</button></div>`}
+ ${S.cats.length?`<label>Notificações por categoria</label><div class="card" style="padding:0 14px">${S.cats.map(c=>`<div class="ord"><span style="display:flex;align-items:center;gap:12px"><span class="bar" style="background:${c.color}"></span>${esc(c.name)}</span><button class="tg ${c.notif===false?'':'on'}" data-tg="${c.id}" aria-label="Notificações de ${esc(c.name)}"></button></div>`).join('')}</div>`:''}<label>Aviso padrão para novas corridas</label><select id="f-def">${LEADS.map(l=>`<option value="${l[0]}" ${S.defLead===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select>
+ <p class="note">Os avisos disparam enquanto esta página estiver aberta (também em segundo plano, se o navegador permitir). Se o aviso do sistema não estiver disponível, um alerta aparece aqui dentro do app.</p>
+ <div class="btns"><button class="btn g" data-a="savedef">Fechar</button></div></div></div>`}
+ return '';
+}
+function move(k,id,dir){
+ const arr=k==='g'?S.groups:S.cats;const it=arr.find(x=>x.id===id);if(!it)return;
+ const sib=k==='g'?arr:arr.filter(x=>x.g===it.g);
+ const i=sib.indexOf(it),j=i+dir;if(j<0||j>=sib.length)return;
+ const a=arr.indexOf(it),b=arr.indexOf(sib[j]);[arr[a],arr[b]]=[arr[b],arr[a]];
+ S.ordered=1;save();
+ const sc=document.querySelector('.sheet'),y=sc?sc.scrollTop:0;view();
+ const n=document.querySelector('.sheet');if(n)n.scrollTop=y}
+const LIVE=15e5;
+function purge(){}
+function done(r){return ts(r)+LIVE<=Date.now()}
+function nOn(r){return r.lead>=0&&cat(r.cat).notif!==false}
+function NATIVE(){return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications)}
+function LN(){return Capacitor.Plugins.LocalNotifications}
+function leadTxt(m){return m>=1440?Math.round(m/1440)+(m>=2880?' dias':' dia'):m>=60?Math.round(m/60)+(m>=120?' horas':' hora'):m+' min'}
+function sched(){window.__sp=(window.__sp||Promise.resolve()).then(_sched).catch(function(){})}
+async function _sched(){
+ if(!NATIVE())return;
+ try{
+  let p=await LN().checkPermissions();
+  if(p.display!=='granted'){p=await LN().requestPermissions();if(p.display!=='granted')return}
+  const pend=await LN().getPending();
+  if(pend.notifications&&pend.notifications.length)await LN().cancel({notifications:pend.notifications});
+  const list=[];
+  S.races.forEach((r,i)=>{if(!nOn(r))return;const at=ts(r)-r.lead*6e4;if(at<=Date.now()+3000)return;
+   list.push({id:1000+i,title:cat(r.cat).name+(r.name?' \u00b7 '+r.name:''),body:(r.lead?'Come\u00e7a em '+leadTxt(r.lead):'Come\u00e7a agora')+(r.place?' \u00b7 '+r.place:''),schedule:{at:new Date(at),allowWhileIdle:true}})});
+  if(list.length)await LN().schedule({notifications:list})
+ }catch(e){}
+}
+async function testNotif(){
+ if(!NATIVE()){say('O teste funciona s\u00f3 no app instalado.');return}
+ try{
+  let p=await LN().checkPermissions();
+  if(p.display!=='granted')p=await LN().requestPermissions();
+  if(p.display!=='granted'){say('Notifica\u00e7\u00f5es bloqueadas. Ative nas configura\u00e7\u00f5es do Android.');return}
+  await LN().schedule({notifications:[{id:999,title:'Largada',body:'Teste: as notifica\u00e7\u00f5es est\u00e3o funcionando.',schedule:{at:new Date(Date.now()+10000),allowWhileIdle:true}}]});
+  say('Teste agendado. Feche o app e aguarde 10 segundos.')
+ }catch(e){say('Falhou: '+(e&&e.message?e.message:e))}
+}
+async function exactAlarm(){
+ try{const r=await LN().changeExactNotificationSetting();say(r&&r.exact_alarm==='granted'?'Alarmes exatos permitidos.':'Permita "Alarmes e lembretes" para o Largada.')}catch(e){say('Abra as configura\u00e7\u00f5es do Android > Apps > Largada > Alarmes e lembretes.')}
+}
+const MESES={jan:1,janeiro:1,fev:2,fevereiro:2,mar:3,marco:3,abr:4,abril:4,mai:5,maio:5,jun:6,junho:6,jul:7,julho:7,ago:8,agosto:8,set:9,setembro:9,out:10,outubro:10,nov:11,novembro:11,dez:12,dezembro:12};
+const SESS=/\b(corrida|sprint|treino|treinos|classifica[c\u00e7][a\u00e3]o|qualifying|qualy|quali|prova|etapa|race|final|largada)\b/i;
+const IGN=/^(youtube|globo|sportv|band|espn|f1tv|twitch|max|disney\+?|tv|ao vivo|live)$/i;
+const nrm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const normName=s=>nrm(s).replace(/[^a-z0-9]/g,'');
+const p2=n=>String(n).padStart(2,'0');
+const isoOf=(y,m,d)=>y+'-'+p2(m)+'-'+p2(d);
+const pretty=s=>s===s.toLowerCase()?s.replace(/(^|\s)\S/g,m=>m.toUpperCase()):s;
+function t0(){const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function nextMD(d,m){const z=t0();let c=new Date(z.getFullYear(),m-1,d);if(c<z)c=new Date(z.getFullYear()+1,m-1,d);return isoOf(c.getFullYear(),c.getMonth()+1,c.getDate())}
+function nextDay(d){const z=t0();for(let k=0;k<14;k++){const c=new Date(z.getFullYear(),z.getMonth()+k,d);if(c.getDate()===d&&c>=z)return isoOf(c.getFullYear(),c.getMonth()+1,c.getDate())}return ''}
+function pickDT(line){let date='',time='',rest=line,m;
+ if(m=rest.match(/\b(\d{4})-(\d{2})-(\d{2})\b/)){date=m[0];rest=rest.replace(m[0],' ')}
+ else if(m=rest.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/)){const y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):0;date=y?isoOf(y,+m[2],+m[1]):nextMD(+m[1],+m[2]);rest=rest.replace(m[0],' ')}
+ else if((m=rest.match(/\b(\d{1,2})\s+de\s+([A-Za-z\u00c0-\u00ff]+)(?:\s+de\s+(\d{4}))?/))&&MESES[nrm(m[2])]){const mo=MESES[nrm(m[2])];date=m[3]?isoOf(+m[3],mo,+m[1]):nextMD(+m[1],mo);rest=rest.replace(m[0],' ')}
+ else if(m=rest.match(/\bdia\s+(\d{1,2})\b/i)){date=nextDay(+m[1]);rest=rest.replace(m[0],' ')}
+ if(m=rest.match(/(?:^|[^\d])([01]?\d|2[0-3])(?::([0-5]\d)|h([0-5]\d)?)(?!\d)/i)){time=p2(+m[1])+':'+(m[2]||m[3]||'00');rest=rest.replace(m[0],m[0].replace(/[\d:hH]+/,' '))}
+ return {date,time,rest}}
+function parseLine(raw,ctx){
+ const line=raw.replace(/^[\s\u2022*\u00b7\-\u2013\u2014]+/,'').trim();if(!line)return null;
+ const dt=pickDT(line);
+ const rest=dt.rest.replace(/\(([^)]*)\)/g,(a,b)=>'('+b.replace(/\s+[\u2013\u2014\-|]\s+/g,' / ')+')');
+ const parts=rest.split(/\s+[\u2013\u2014\-|]\s+|\s*;\s*/).map(x=>x.replace(/^[\s,.:\u2013\u2014\-|]+|[\s,.:\u2013\u2014\-|]+$/g,'')).filter(Boolean);
+ const onlyDate=dt.date&&!dt.time&&!nrm(rest).replace(/\b(domingo|segunda|terca|quarta|quinta|sexta|sabado|dom|seg|ter|qua|qui|sex|sab|feira)\b/g,'').replace(/[^a-z0-9]/g,'');
+ if(onlyDate){ctx.date=dt.date;return {ctx:1}}
+ let cat='',name='',place='';
+ if(parts.length>=2){cat=parts[0];parts.slice(1).forEach(x=>{if(IGN.test(x))return;if(!name&&SESS.test(x))name=x;else if(!place)place=x})}
+ else if(parts.length===1){let txt=parts[0].replace(/\b(domingo|segunda|ter[c\u00e7]a|quarta|quinta|sexta|s[a\u00e1]bado)(-feira)?\b/gi,' ').replace(/\s+/g,' ').replace(/\s+(\u00e0s|as)\s*$/i,'').trim();
+  const pm=txt.match(/\s(?:em|no|na|at)\s+(.+)$/i);if(pm){place=pm[1].trim();txt=txt.slice(0,pm.index).replace(/\s+(\u00e0s|as)\s*$/i,'').trim()}
+  const sm=txt.match(SESS);if(sm){cat=txt.slice(0,sm.index).trim();name=sm[0].charAt(0).toUpperCase()+sm[0].slice(1).toLowerCase()}else cat=txt}
+ const pr=cat.match(/^(.*?)\s*\((.*)\)\s*$/);if(pr&&pr[1]){cat=pr[1].trim();if(!name)name=pr[2].trim()}
+ const date=dt.date||ctx.date||'';
+ if(!cat)return {bad:'sem categoria'};if(!date)return {bad:'sem data'};
+ return {it:{cat,name,place,date,time:dt.time}}}
+function parseICS(t){const out=[];t.replace(/\r?\n[ \t]/g,'').split(/BEGIN:VEVENT/).slice(1).forEach(b=>{
+ const g=k=>{const m=b.match(new RegExp('^'+k+'[^:\\n]*:(.*)$','m'));return m?m[1].trim().replace(/\\,/g,',').replace(/\\n/g,' '):''};
+ const s=g('SUMMARY'),st=g('DTSTART'),loc=g('LOCATION');const m=st.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?(Z)?/);if(!m)return;
+ let y=+m[1],mo=+m[2],d=+m[3],hh=m[4]?+m[4]:null,mi=m[5]?+m[5]:0;
+ if(m[6]&&hh!==null){const D=new Date(Date.UTC(y,mo-1,d,hh,mi));y=D.getFullYear();mo=D.getMonth()+1;d=D.getDate();hh=D.getHours();mi=D.getMinutes()}
+ const seg=s.split(/\s+[\u2013\u2014\-:|]\s+/);
+ out.push({cat:(seg[0]||'').trim(),name:seg.slice(1).join(' - '),place:loc,date:isoOf(y,mo,d),time:hh===null?'':p2(hh)+':'+p2(mi)})});
+ return out}
+function parseImport(txt){
+ if(/BEGIN:VEVENT/.test(txt))return {items:parseICS(txt).filter(x=>x.cat&&x.date),bad:[]};
+ const ctx={date:''},items=[],bad=[];
+ txt.split(/\r?\n/).forEach(l=>{const r=parseLine(l,ctx);if(!r||r.ctx)return;if(r.bad)bad.push(l.trim()+' ('+r.bad+')');else items.push(r.it)});
+ return {items,bad}}
+function FPK(){return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.FilePicker}
+async function pickFile(){const FP=FPK();if(!FP)return;
+ try{const r=await FP.pickFiles({readData:true});const f=r.files&&r.files[0];if(!f)return;
+  if(!f.data){say('N\u00e3o consegui ler o arquivo.');return}
+  const bin=atob(f.data),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+  if(sheet&&sheet.k==='imp'){sheet.txt=new TextDecoder('utf-8').decode(u);runParse()}}
+ catch(e){if(!/cancel/i.test((e&&e.message)||''))say('Falhou: '+((e&&e.message)||e))}}
+function runParse(){const r=parseImport(sheet.txt||'');sheet.items=r.items;sheet.bad=r.bad;view()}
+function applyImport(items){let nc=0,nr=0;
+ items.forEach(it=>{let c=S.cats.find(x=>normName(x.name)===normName(it.cat));
+  if(!c){c={id:uid(),name:pretty(it.cat),color:COLORS[S.cats.length%COLORS.length],g:''};S.cats.push(c);nc++}
+  const time=it.time||'12:00';
+  if(S.races.some(r=>r.cat===c.id&&r.date===it.date&&(r.time||'')===time&&(r.place||'')===(it.place||'')))return;
+  S.races.push({id:uid(),cat:c.id,name:it.name||'',place:it.place||'',date:it.date,time,info:'',lead:S.defLead,fired:0});nr++});
+ save();return [nr,nc]}
+let hd=0,hskip=0;
+function depthNow(){return ({home:0,all:1,cats:1,cat:2}[tab]||0)+(sheet?1:0)}
+function hsync(){const d=depthNow();
+ while(hd<d){history.pushState({d:hd+1},'');hd++}
+ if(hd>d){const n=hd-d;hd=d;hskip++;history.go(-n)}}
+function unwindOne(){if(sheet){sheet=null;confirmDel=false}else if(tab==='cat')tab='cats';else if(tab!=='home')tab='home'}
+window.addEventListener('popstate',()=>{if(hskip>0){hskip--;return}hd=Math.max(0,hd-1);unwindOne();view()});
+function say(m){toast=m;view();setTimeout(()=>{toast='';const t=document.querySelector('.toast');if(t)t.remove()},4500)}
+function check(){let ch=false;const now=Date.now();
+ S.races.forEach(r=>{if(!nOn(r)||r.fired)return;const t=ts(r),at=t-r.lead*6e4;
+  if(now>=at&&now<t+36e5){r.fired=1;ch=true;const msg=cat(r.cat).name+(r.name?' · '+r.name:'')+' '+rel(t).replace('encerrada','começou');
+   try{if('Notification' in window&&Notification.permission==='granted')new Notification('Corrida chegando',{body:msg})}catch(e){}
+   say(msg)}
+  else if(now>=t+36e5){r.fired=1;ch=true}});
+ if(ch)save()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a],[data-t],[data-f],[data-edit],[data-cat],[data-col],[data-grp],[data-mv],[data-tg],[data-seen],[data-ecat],[data-sseen]');
+ if(!t){return}
+ if(t.dataset.a==='close'&&e.target.closest('[data-stop]')&&!t.classList.contains('btn')&&e.target.closest('.ov')===t&&e.target!==t)return;
+ if(e.target.closest('[data-stop]')&&t.dataset.a==='close'&&!t.classList.contains('btn'))return;
+ const d=t.dataset;
+ if(d.sseen){sheet.d.seen=!sheet.d.seen;if(t.classList&&t.classList.toggle)t.classList.toggle('on',!!sheet.d.seen);const rr=S.races.find(x=>x.id===sheet.d.id);if(rr){rr.seen=sheet.d.seen;save()}return}
+ if(d.seen){const r=S.races.find(x=>x.id===d.seen);if(r){r.seen=!r.seen;save();view()}return}
+ if(d.ecat){sheet={k:'cat',d:{...S.cats.find(c=>c.id===d.ecat)}};confirmDel=false;view();return}
+ if(d.tg){const c=S.cats.find(x=>x.id===d.tg);if(c){c.notif=(c.notif===false);save();const sc=document.querySelector('.sheet'),y=sc?sc.scrollTop:0;view();const n=document.querySelector('.sheet');if(n)n.scrollTop=y}return}
+ if(d.mv){const p=d.mv.split(':');move(p[0],p[1],+p[2]);return}
+ if(d.t){tab=d.t;view();return}
+ if(d.f){filter=d.f;view();return}
+ if(d.edit){sheet={k:'race',d:{...S.races.find(r=>r.id===d.edit)}};confirmDel=false;view();return}
+ if(d.cat){curCat=d.cat;catYear=(S.cy&&S.cy[d.cat])||null;tab='cat';window.scrollTo(0,0);view();return}
+ if(d.grp){sheet={k:'grp',d:{...S.groups.find(g=>g.id===d.grp)}};confirmDel=false;view();return}
+ if(d.col){sheet.d.name=$('#f-cname').value;sheet.d.g=$('#f-cg').value;sheet.d.color=d.col;view();return}
+ switch(d.a){
+  case'close':sheet=null;confirmDel=false;view();break;
+  case'newgrp':sheet={k:'grp',d:{id:'',name:''}};view();break;
+  case'savegrp':{const g=sheet.d;g.name=$('#f-gname').value.trim();if(!g.name){say('Dê um nome para o separador.');break}if(g.id){S.groups=S.groups.map(x=>x.id===g.id?g:x)}else{g.id=uid();S.groups.push(g)}save();sheet=null;view();break}
+  case'delgrp':if(!confirmDel){confirmDel=true;view();break}S.groups=S.groups.filter(x=>x.id!==sheet.d.id);S.cats.forEach(c=>{if(c.g===sheet.d.id)c.g=''});save();sheet=null;confirmDel=false;view();break;
+  case'settings':sheet={k:'settings'};view();break;
+  case'back':tab='cats';view();break;
+  case'imp':sheet={k:'imp',txt:'',items:null,bad:[]};view();break;
+  case'impparse':{const v=$('#f-imp');sheet.txt=v?v.value:sheet.txt;runParse();break}
+  case'imppaste':try{navigator.clipboard.readText().then(v=>{if(!v||!v.trim()){say('\u00c1rea de transfer\u00eancia vazia.');return}sheet.txt=v;runParse()}).catch(()=>say('N\u00e3o consegui acessar a \u00e1rea de transfer\u00eancia. Cole no campo de texto.'))}catch(err){say('Cole o texto direto no campo.')}break;
+  case'impfile':pickFile();break;
+  case'impback':sheet.items=null;view();break;
+  case'impok':{const r=applyImport(sheet.items);sheet=null;say(r[0]+(r[0]===1?' corrida adicionada':' corridas adicionadas')+(r[1]?' e '+r[1]+(r[1]===1?' categoria criada':' categorias criadas'):'')+'.');break}
+  case'editcat':sheet={k:'cat',d:{...S.cats.find(c=>c.id===curCat)}};confirmDel=false;view();break;
+  case'testnotif':testNotif();break;
+  case'exact':exactAlarm();break;
+  case'order':sheet={k:'order'};view();break;
+  case'az':S.ordered=0;save();view();break;
+  case'newrace':{const dt=new Date(Date.now()+864e5);sheet={k:'race',d:{id:'',cat:(tab==='cat'&&curCat)?curCat:S.cats[0].id,name:'',place:'',date:dt.toISOString().slice(0,10),time:'12:00',info:'',lead:S.defLead}};view();break}
+  case'newcat':sheet={k:'cat',d:{id:'',name:'',g:S.groups[0]?S.groups[0].id:'',color:COLORS[S.cats.length%COLORS.length]}};view();break;
+  case'saverace':{const r=sheet.d;r.cat=$('#f-cat').value;r.name=$('#f-name').value.trim()||'Corrida';r.place=$('#f-place').value.trim();r.date=$('#f-date').value;r.time=$('#f-time').value;r.info='';r.lead=+$('#f-lead').value;
+   if(!r.date){say('Escolha a data da corrida.');break}
+   r.fired=0;if(r.id){S.races=S.races.map(x=>x.id===r.id?r:x)}else{r.id=uid();S.races.push(r)}
+   save();sheet=null;view();check();break}
+  case'savecat':{const c=sheet.d;c.name=$('#f-cname').value.trim();c.g=$('#f-cg').value;if(!c.name){say('Dê um nome para a categoria.');break}
+   if(c.id){S.cats=S.cats.map(x=>x.id===c.id?c:x)}else{c.id=uid();S.cats.push(c)}
+   save();sheet=null;view();break}
+  case'delrace':if(!confirmDel){confirmDel=true;view();break}S.races=S.races.filter(r=>r.id!==sheet.d.id);save();sheet=null;confirmDel=false;view();break;
+  case'delcat':if(!confirmDel){confirmDel=true;view();break}S.cats=S.cats.filter(c=>c.id!==sheet.d.id);S.races=S.races.filter(r=>r.cat!==sheet.d.id);if(filter===sheet.d.id)filter='all';if(curCat===sheet.d.id){curCat=null;tab='cats'}save();sheet=null;confirmDel=false;view();break;
+  case'perm':try{Notification.requestPermission().then(()=>view())}catch(err){say('Este navegador não permite notificações aqui.')}break;
+  case'savedef':S.defLead=+$('#f-def').value;save();sheet=null;view();break;
+ }
+});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='f-imp'&&sheet&&sheet.k==='imp')sheet.txt=e.target.value});
+document.addEventListener('change',e=>{
+ if(e.target&&e.target.id==='yr'){catYear=+e.target.value;S.cy=S.cy||{};S.cy[curCat]=catYear;save();view()}
+ else if(e.target&&e.target.id==='f-ccol'&&sheet&&sheet.k==='cat'){sheet.d.name=$('#f-cname').value;sheet.d.g=$('#f-cg').value;sheet.d.color=e.target.value;view()}
+ else if(e.target&&e.target.id==='imp-file'&&e.target.files&&e.target.files[0]){const f=e.target.files[0],rd=new FileReader();rd.onload=()=>{if(sheet&&sheet.k==='imp'){sheet.txt=String(rd.result||'');runParse()}};rd.onerror=()=>say('N\u00e3o consegui ler o arquivo.');rd.readAsText(f)}
+});
+view();check();sched();setInterval(()=>{check();if(!sheet&&!(document.activeElement&&document.activeElement.id==='yr'))view()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(!sheet)view()}});
+</script>
+</body>
+</html>
